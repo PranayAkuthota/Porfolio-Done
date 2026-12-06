@@ -1,0 +1,75 @@
+.figure {
+  margin: 0;
+}
+
+.diagram {
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 1.25rem;
+  max-width: 40rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-opacity: 0.45;
+  stroke-width: 1.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-edge 1.2s var(--ease) forwards;
+}
+
+@keyframes draw-edge {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.node {
+  rect {
+    fill: var(--color-card);
+    stroke: var(--color-border);
+    stroke-width: 1;
+  }
+
+  &--primary rect {
+    stroke: var(--color-gold);
+  }
+
+  &--data rect {
+    fill: var(--color-surface);
+  }
+
+  &--gate rect {
+    fill: transparent;
+    stroke: var(--color-sage);
+    stroke-dasharray: 4 4;
+  }
+}
+
+.node__title {
+  fill: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.node__sub {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}
